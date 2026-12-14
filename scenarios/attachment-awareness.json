@@ -1,0 +1,116 @@
+{
+  "version": 2,
+  "intro": {
+    "en": "An email includes a document you were not expecting. The attachment is represented only by text.",
+    "fr": "Un courriel contient un document inattendu. La pièce jointe est représentée uniquement par du texte."
+  },
+  "advice": [
+    {
+      "en": "Keep the file unopened while you verify why it was sent and follow your reporting procedure.",
+      "fr": "Ne l’ouvrez pas avant d’avoir vérifié son origine et suivez votre procédure de signalement."
+    }
+  ],
+  "startNode": "start",
+  "nodes": {
+    "start": {
+      "text": {
+        "en": "An email includes a document you were not expecting. The attachment is represented only by text.",
+        "fr": "Un courriel contient un document inattendu. La pièce jointe est représentée uniquement par du texte."
+      },
+      "choices": [
+        {
+          "label": {
+            "en": "Confirm the file with the sender through a separate channel.",
+            "fr": "Confirmer le fichier auprès de l’expéditeur via un autre canal."
+          },
+          "next": "verified",
+          "risk": 0,
+          "flags": [],
+          "explain": {
+            "en": "Keep the file unopened while you verify why it was sent and follow your reporting procedure.",
+            "fr": "Ne l’ouvrez pas avant d’avoir vérifié son origine et suivez votre procédure de signalement."
+          }
+        },
+        {
+          "label": {
+            "en": "Wait and check what evidence you already have.",
+            "fr": "Attendre et examiner les informations déjà disponibles."
+          },
+          "next": "review",
+          "risk": 0,
+          "flags": [],
+          "explain": {
+            "en": "A pause allows you to choose an independent source of confirmation.",
+            "fr": "Une pause permet de choisir une source de confirmation indépendante."
+          }
+        },
+        {
+          "label": {
+            "en": "Act outside the established process without checking.",
+            "fr": "Agir en dehors de la procédure habituelle sans vérifier."
+          },
+          "next": "end_bad",
+          "risk": 10,
+          "flags": [
+            "independent_verification"
+          ],
+          "explain": {
+            "en": "Bypassing established checks can expose data or lead to an unnecessary action.",
+            "fr": "Contourner les vérifications peut exposer des données ou entraîner une action inutile."
+          }
+        }
+      ]
+    },
+    "review": {
+      "text": {
+        "en": "You can compare the request against a trusted source before taking action.",
+        "fr": "Vous pouvez comparer la demande à une source fiable avant d’agir."
+      },
+      "choices": [
+        {
+          "label": {
+            "en": "Confirm the file with the sender through a separate channel.",
+            "fr": "Confirmer le fichier auprès de l’expéditeur via un autre canal."
+          },
+          "next": "verified",
+          "risk": 0,
+          "flags": [],
+          "explain": {
+            "en": "Keep the file unopened while you verify why it was sent and follow your reporting procedure.",
+            "fr": "Ne l’ouvrez pas avant d’avoir vérifié son origine et suivez votre procédure de signalement."
+          }
+        },
+        {
+          "label": {
+            "en": "Use only the original message as proof.",
+            "fr": "Considérer uniquement le message initial comme preuve."
+          },
+          "next": "end_bad",
+          "risk": 8,
+          "flags": [
+            "independent_verification"
+          ],
+          "explain": {
+            "en": "The same source does not provide independent confirmation.",
+            "fr": "La même source ne constitue pas une confirmation indépendante."
+          }
+        }
+      ]
+    },
+    "verified": {
+      "end": true,
+      "text": {
+        "en": "You used an established source to make a proportionate decision.",
+        "fr": "Vous avez utilisé une source fiable pour prendre une décision proportionnée."
+      }
+    },
+    "end_bad": {
+      "end": true,
+      "unsafe": true,
+      "text": {
+        "en": "The simulation ended without independent verification.",
+        "fr": "La simulation s’est terminée sans vérification indépendante."
+      }
+    }
+  }
+}

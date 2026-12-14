@@ -1,0 +1,116 @@
+{
+  "version": 2,
+  "intro": {
+    "en": "A routine meeting notice matches an entry already present in your official work calendar. It requests no data, payment or attachment.",
+    "fr": "Un avis de réunion correspond à un événement de votre calendrier professionnel officiel. Il ne demande ni données, ni paiement, ni ouverture de fichier."
+  },
+  "advice": [
+    {
+      "en": "Compare the notice with the trusted calendar. A routine verified request can be handled normally.",
+      "fr": "Comparez l’avis avec le calendrier officiel. Une demande habituelle et vérifiée peut être traitée normalement."
+    }
+  ],
+  "startNode": "start",
+  "nodes": {
+    "start": {
+      "text": {
+        "en": "A routine meeting notice matches an entry already present in your official work calendar. It requests no data, payment or attachment.",
+        "fr": "Un avis de réunion correspond à un événement de votre calendrier professionnel officiel. Il ne demande ni données, ni paiement, ni ouverture de fichier."
+      },
+      "choices": [
+        {
+          "label": {
+            "en": "Confirm the existing calendar entry and proceed normally.",
+            "fr": "Vérifier l’événement dans le calendrier et poursuivre normalement."
+          },
+          "next": "verified",
+          "risk": 0,
+          "flags": [],
+          "explain": {
+            "en": "Compare the notice with the trusted calendar. A routine verified request can be handled normally.",
+            "fr": "Comparez l’avis avec le calendrier officiel. Une demande habituelle et vérifiée peut être traitée normalement."
+          }
+        },
+        {
+          "label": {
+            "en": "Wait and check what evidence you already have.",
+            "fr": "Attendre et examiner les informations déjà disponibles."
+          },
+          "next": "review",
+          "risk": 0,
+          "flags": [],
+          "explain": {
+            "en": "A pause allows you to choose an independent source of confirmation.",
+            "fr": "Une pause permet de choisir une source de confirmation indépendante."
+          }
+        },
+        {
+          "label": {
+            "en": "Act outside the established process without checking.",
+            "fr": "Agir en dehors de la procédure habituelle sans vérifier."
+          },
+          "next": "end_bad",
+          "risk": 10,
+          "flags": [
+            "independent_verification"
+          ],
+          "explain": {
+            "en": "Bypassing established checks can expose data or lead to an unnecessary action.",
+            "fr": "Contourner les vérifications peut exposer des données ou entraîner une action inutile."
+          }
+        }
+      ]
+    },
+    "review": {
+      "text": {
+        "en": "You can compare the request against a trusted source before taking action.",
+        "fr": "Vous pouvez comparer la demande à une source fiable avant d’agir."
+      },
+      "choices": [
+        {
+          "label": {
+            "en": "Confirm the existing calendar entry and proceed normally.",
+            "fr": "Vérifier l’événement dans le calendrier et poursuivre normalement."
+          },
+          "next": "verified",
+          "risk": 0,
+          "flags": [],
+          "explain": {
+            "en": "Compare the notice with the trusted calendar. A routine verified request can be handled normally.",
+            "fr": "Comparez l’avis avec le calendrier officiel. Une demande habituelle et vérifiée peut être traitée normalement."
+          }
+        },
+        {
+          "label": {
+            "en": "Use only the original message as proof.",
+            "fr": "Considérer uniquement le message initial comme preuve."
+          },
+          "next": "end_bad",
+          "risk": 8,
+          "flags": [
+            "independent_verification"
+          ],
+          "explain": {
+            "en": "The same source does not provide independent confirmation.",
+            "fr": "La même source ne constitue pas une confirmation indépendante."
+          }
+        }
+      ]
+    },
+    "verified": {
+      "end": true,
+      "text": {
+        "en": "You used an established source to make a proportionate decision.",
+        "fr": "Vous avez utilisé une source fiable pour prendre une décision proportionnée."
+      }
+    },
+    "end_bad": {
+      "end": true,
+      "unsafe": true,
+      "text": {
+        "en": "The simulation ended without independent verification.",
+        "fr": "La simulation s’est terminée sans vérification indépendante."
+      }
+    }
+  }
+}

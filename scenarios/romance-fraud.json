@@ -1,0 +1,116 @@
+{
+  "version": 2,
+  "intro": {
+    "en": "An online acquaintance asks for financial help before you can independently confirm the circumstances.",
+    "fr": "Une connaissance en ligne demande une aide financière avant que vous puissiez confirmer la situation."
+  },
+  "advice": [
+    {
+      "en": "Keep money and sensitive information private while you seek independent advice.",
+      "fr": "Gardez votre argent et vos informations confidentiels et demandez un avis indépendant."
+    }
+  ],
+  "startNode": "start",
+  "nodes": {
+    "start": {
+      "text": {
+        "en": "An online acquaintance asks for financial help before you can independently confirm the circumstances.",
+        "fr": "Une connaissance en ligne demande une aide financière avant que vous puissiez confirmer la situation."
+      },
+      "choices": [
+        {
+          "label": {
+            "en": "Decline to send money and speak with someone you trust.",
+            "fr": "Refuser d’envoyer de l’argent et en parler à une personne de confiance."
+          },
+          "next": "verified",
+          "risk": 0,
+          "flags": [],
+          "explain": {
+            "en": "Keep money and sensitive information private while you seek independent advice.",
+            "fr": "Gardez votre argent et vos informations confidentiels et demandez un avis indépendant."
+          }
+        },
+        {
+          "label": {
+            "en": "Wait and check what evidence you already have.",
+            "fr": "Attendre et examiner les informations déjà disponibles."
+          },
+          "next": "review",
+          "risk": 0,
+          "flags": [],
+          "explain": {
+            "en": "A pause allows you to choose an independent source of confirmation.",
+            "fr": "Une pause permet de choisir une source de confirmation indépendante."
+          }
+        },
+        {
+          "label": {
+            "en": "Act outside the established process without checking.",
+            "fr": "Agir en dehors de la procédure habituelle sans vérifier."
+          },
+          "next": "end_bad",
+          "risk": 10,
+          "flags": [
+            "independent_verification"
+          ],
+          "explain": {
+            "en": "Bypassing established checks can expose data or lead to an unnecessary action.",
+            "fr": "Contourner les vérifications peut exposer des données ou entraîner une action inutile."
+          }
+        }
+      ]
+    },
+    "review": {
+      "text": {
+        "en": "You can compare the request against a trusted source before taking action.",
+        "fr": "Vous pouvez comparer la demande à une source fiable avant d’agir."
+      },
+      "choices": [
+        {
+          "label": {
+            "en": "Decline to send money and speak with someone you trust.",
+            "fr": "Refuser d’envoyer de l’argent et en parler à une personne de confiance."
+          },
+          "next": "verified",
+          "risk": 0,
+          "flags": [],
+          "explain": {
+            "en": "Keep money and sensitive information private while you seek independent advice.",
+            "fr": "Gardez votre argent et vos informations confidentiels et demandez un avis indépendant."
+          }
+        },
+        {
+          "label": {
+            "en": "Use only the original message as proof.",
+            "fr": "Considérer uniquement le message initial comme preuve."
+          },
+          "next": "end_bad",
+          "risk": 8,
+          "flags": [
+            "independent_verification"
+          ],
+          "explain": {
+            "en": "The same source does not provide independent confirmation.",
+            "fr": "La même source ne constitue pas une confirmation indépendante."
+          }
+        }
+      ]
+    },
+    "verified": {
+      "end": true,
+      "text": {
+        "en": "You used an established source to make a proportionate decision.",
+        "fr": "Vous avez utilisé une source fiable pour prendre une décision proportionnée."
+      }
+    },
+    "end_bad": {
+      "end": true,
+      "unsafe": true,
+      "text": {
+        "en": "The simulation ended without independent verification.",
+        "fr": "La simulation s’est terminée sans vérification indépendante."
+      }
+    }
+  }
+}

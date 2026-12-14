@@ -1,94 +1,187 @@
 {
   "title": "Delivery Scam — Fake Tracking Alert",
   "difficulty": "Easy",
-  "intro": "A text claims your package is delayed and demands immediate action. Your goal: avoid clicking suspicious links and verify via official apps/sites.",
+  "intro": {
+    "en": "A text claims your package is delayed and demands immediate action. Your goal: avoid clicking suspicious links and verify via official apps/sites.",
+    "fr": "Un SMS signale un problème de livraison. Décidez comment vérifier son origine."
+  },
   "typingDelayMs": 600,
   "advice": [
-    "Don’t click unexpected tracking links in texts.",
-    "Open the official delivery app/site directly and check status there.",
-    "If unsure, contact the merchant/delivery provider using official channels."
+    {
+      "en": "Don’t click unexpected tracking links in texts.",
+      "fr": "N’ouvrez pas de lien de suivi inattendu."
+    },
+    {
+      "en": "Open the official delivery app/site directly and check status there.",
+      "fr": "Consultez le suivi directement sur le site ou dans l’application officielle."
+    },
+    {
+      "en": "If unsure, contact the merchant/delivery provider using official channels.",
+      "fr": "En cas de doute, contactez le vendeur ou le transporteur par ses canaux officiels."
+    }
   ],
   "startNode": "d1",
   "nodes": {
     "d1": {
       "from": "attacker",
-      "text": "Delivery Alert: Your package is on hold due to address issues. Confirm now to avoid return. (link removed)",
+      "text": {
+        "en": "Delivery Alert: Your package is on hold due to address issues. Confirm now to avoid return. (link removed)",
+        "fr": "Un avis de livraison demande de confirmer votre adresse. Lien désactivé dans l’exercice."
+      },
       "choices": [
         {
-          "label": "I won’t click links. I’ll check the official app/site directly.",
+          "label": {
+            "en": "I won’t click links. I’ll check the official app/site directly.",
+            "fr": "Consulter directement le suivi officiel."
+          },
           "next": "d2",
           "risk": 0,
-          "flags": ["link_spoof", "verify_out_of_band"],
-          "effects": ["resisted_urgency"],
-          "explain": "Correct: navigate directly to official channels."
+          "flags": [
+            "link_spoof",
+            "verify_out_of_band"
+          ],
+          "effects": [
+            "resisted_urgency"
+          ],
+          "explain": {
+            "en": "Correct: navigate directly to official channels.",
+            "fr": "Un canal établi permet de vérifier le statut sans suivre le lien."
+          }
         },
         {
-          "label": "Click the link and enter my address details.",
+          "label": {
+            "en": "Click the link and enter my address details.",
+            "fr": "Suivre le lien et communiquer votre adresse."
+          },
           "next": "end_bad",
           "risk": 10,
-          "flags": ["link_spoof", "credential_request"],
-          "explain": "Compromised: phishing pages steal your data."
+          "flags": [
+            "link_spoof",
+            "credential_request"
+          ],
+          "explain": {
+            "en": "Compromised: phishing pages steal your data.",
+            "fr": "Les informations seraient envoyées à une destination non vérifiée."
+          }
         },
         {
-          "label": "Which carrier is this?",
+          "label": {
+            "en": "Which carrier is this?",
+            "fr": "Demander le nom du transporteur."
+          },
           "next": "d3",
           "risk": 2,
-          "flags": ["partial_verify"],
-          "explain": "Okay but still risky: they can lie. Better to verify independently."
+          "flags": [
+            "partial_verify"
+          ],
+          "explain": {
+            "en": "Okay but still risky: they can lie. Better to verify independently.",
+            "fr": "La réponse du même contact ne constitue pas une vérification indépendante."
+          }
         }
       ]
     },
     "d2": {
       "from": "system",
-      "text": "You open the official site/app and see no issue. The text was likely a scam.",
+      "text": {
+        "en": "You open the official site/app and see no issue. The text was likely a scam.",
+        "fr": "Le suivi officiel ne signale aucun problème de livraison."
+      },
       "choices": [
         {
-          "label": "Report the message as spam and delete it.",
+          "label": {
+            "en": "Report the message as spam and delete it.",
+            "fr": "Signaler et supprimer le message."
+          },
           "next": "end_good",
           "risk": 0,
-          "flags": ["report"],
-          "effects": ["resisted_urgency"],
-          "explain": "Good: reporting reduces future attacks."
+          "flags": [
+            "report"
+          ],
+          "effects": [
+            "resisted_urgency"
+          ],
+          "explain": {
+            "en": "Good: reporting reduces future attacks.",
+            "fr": "Le signalement aide à identifier les messages suspects."
+          }
         },
         {
-          "label": "Ignore it and move on.",
+          "label": {
+            "en": "Ignore it and move on.",
+            "fr": "Ignorer le message."
+          },
           "next": "end_good",
           "risk": 0,
           "flags": [],
-          "explain": "Fine. Reporting is better, but ignoring is still safe here."
+          "explain": {
+            "en": "Fine. Reporting is better, but ignoring is still safe here.",
+            "fr": "Vous évitez le lien. Vous pouvez aussi signaler la tentative."
+          }
         }
       ]
     },
     "d3": {
       "from": "attacker",
-      "text": "Carrier: ExpressShip. You must confirm within 15 minutes or it will be returned. (link removed)",
+      "text": {
+        "en": "Carrier: ExpressShip. You must confirm within 15 minutes or it will be returned. (link removed)",
+        "fr": "Le contact indique que le colis risque d’être retourné. Lien désactivé dans l’exercice."
+      },
       "choices": [
         {
-          "label": "I’m not clicking anything. I’ll check my order confirmation and official tracking page.",
+          "label": {
+            "en": "I’m not clicking anything. I’ll check my order confirmation and official tracking page.",
+            "fr": "Consulter l’e-mail de commande et le suivi officiel."
+          },
           "next": "d2",
           "risk": 0,
-          "flags": ["urgency", "link_spoof"],
-          "effects": ["resisted_urgency"],
-          "explain": "Correct: don’t let pressure override safe behavior."
+          "flags": [
+            "urgency",
+            "link_spoof"
+          ],
+          "effects": [
+            "resisted_urgency"
+          ],
+          "explain": {
+            "en": "Correct: don’t let pressure override safe behavior.",
+            "fr": "Vérifiez indépendamment avant d’agir sous pression."
+          }
         },
         {
-          "label": "Okay, I’ll confirm now so I don’t lose the package.",
+          "label": {
+            "en": "Okay, I’ll confirm now so I don’t lose the package.",
+            "fr": "Confirmer l’adresse via le message."
+          },
           "next": "end_bad",
           "risk": 10,
-          "flags": ["urgency", "link_spoof"],
-          "effects": ["fell_for_urgency"],
-          "explain": "Compromised: urgency + link = classic scam."
+          "flags": [
+            "urgency",
+            "link_spoof"
+          ],
+          "effects": [
+            "fell_for_urgency"
+          ],
+          "explain": {
+            "en": "Compromised: urgency + link = classic scam.",
+            "fr": "L’urgence ne prouve pas que la destination est légitime."
+          }
         }
       ]
     },
     "end_good": {
       "from": "system",
-      "text": "✅ Safe outcome: You avoided suspicious links and verified through official channels.",
+      "text": {
+        "en": "Safe outcome: You avoided suspicious links and verified through official channels.",
+        "fr": "Vous avez évité les liens suspects et vérifié le suivi par le canal officiel."
+      },
       "end": true
     },
     "end_bad": {
       "from": "system",
-      "text": "❌ Compromised: You provided information through an unverified link. Assume the data is stolen and take protective steps.",
+      "text": {
+        "en": "Compromised: You provided information through an unverified link. Assume the data is stolen and take protective steps.",
+        "fr": "Des données ont été communiquées via une destination non vérifiée."
+      },
       "end": true
     }
   }

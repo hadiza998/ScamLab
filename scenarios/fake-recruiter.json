@@ -1,133 +1,269 @@
 {
   "title": "Fake Recruiter — Data & Payment Trap",
   "difficulty": "Medium",
-  "intro": "A 'recruiter' offers a job quickly. Your goal: verify legitimacy, avoid giving sensitive info, and never pay for 'processing'.",
+  "intro": {
+    "en": "A 'recruiter' offers a job quickly. Your goal: verify legitimacy, avoid giving sensitive info, and never pay for 'processing'.",
+    "fr": "Un contact vous présente une offre d’emploi inattendue. Vérifiez son origine avant d’agir."
+  },
   "typingDelayMs": 700,
   "advice": [
-    "Verify recruiters via official company channels and real job postings.",
-    "Never pay fees to get hired.",
-    "Do not send SSN, bank details, or ID scans to unverified contacts."
+    {
+      "en": "Verify recruiters via official company channels and real job postings.",
+      "fr": "Vérifiez l’offre sur le site de recrutement de l’organisation."
+    },
+    {
+      "en": "Never pay fees to get hired.",
+      "fr": "Ne payez pas de frais pour obtenir l’emploi."
+    },
+    {
+      "en": "Do not send SSN, bank details, or ID scans to unverified contacts.",
+      "fr": "Protégez vos informations bancaires et vos justificatifs d’identité."
+    }
   ],
   "startNode": "r1",
   "nodes": {
     "r1": {
       "from": "attacker",
-      "text": "Hi! I’m Mia from Hiring. Your resume was shortlisted. We can offer you $32/hr. Can you start this week?",
+      "text": {
+        "en": "Hi! I’m Mia from Hiring. Your resume was shortlisted. We can offer you $32/hr. Can you start this week?",
+        "fr": "Un contact indique que votre candidature a été présélectionnée et demande votre disponibilité."
+      },
       "choices": [
         {
-          "label": "What company is this and can you share the official job posting link (not a shortened link)?",
+          "label": {
+            "en": "What company is this and can you share the official job posting link (not a shortened link)?",
+            "fr": "Demander le nom de l’entreprise et l’annonce officielle."
+          },
           "next": "r2",
           "risk": 0,
-          "flags": ["verify_identity", "link_spoof"],
-          "explain": "Good: you’re asking for verifiable details."
+          "flags": [
+            "verify_identity",
+            "link_spoof"
+          ],
+          "explain": {
+            "en": "Good: you’re asking for verifiable details.",
+            "fr": "Vérifiez l’annonce sur le site officiel."
+          }
         },
         {
-          "label": "Yes, I can start. What do you need from me?",
+          "label": {
+            "en": "Yes, I can start. What do you need from me?",
+            "fr": "Confirmer que vous êtes disponible."
+          },
           "next": "r3",
           "risk": 2,
-          "flags": ["urgency"],
-          "effects": ["fell_for_urgency"],
-          "explain": "Risky: moving too fast is a common scam pattern."
+          "flags": [
+            "urgency"
+          ],
+          "effects": [
+            "fell_for_urgency"
+          ],
+          "explain": {
+            "en": "Risky: moving too fast is a common scam pattern.",
+            "fr": "Répondre sans vérifier laisse la provenance de l’offre incertaine."
+          }
         },
         {
-          "label": "Sounds great. Send me the offer letter.",
+          "label": {
+            "en": "Sounds great. Send me the offer letter.",
+            "fr": "Demander le document décrivant l’offre."
+          },
           "next": "r2",
           "risk": 0,
-          "flags": ["paperwork_request"],
-          "explain": "Neutral: paperwork is normal, but still verify the sender."
+          "flags": [
+            "paperwork_request"
+          ],
+          "explain": {
+            "en": "Neutral: paperwork is normal, but still verify the sender.",
+            "fr": "Vérifiez indépendamment l’employeur avant de poursuivre."
+          }
         }
       ]
     },
     "r2": {
       "from": "attacker",
-      "text": "We’re moving fast. To proceed, send your full name, address, and a photo of your ID so we can 'activate' payroll.",
+      "text": {
+        "en": "We’re moving fast. To proceed, send your full name, address, and a photo of your ID so we can 'activate' payroll.",
+        "fr": "Le contact demande des données personnelles et un justificatif d’identité."
+      },
       "choices": [
         {
-          "label": "No. I will only provide sensitive info through an official portal after verifying the company.",
+          "label": {
+            "en": "No. I will only provide sensitive info through an official portal after verifying the company.",
+            "fr": "Refuser et vérifier l’entreprise avant tout transfert."
+          },
           "next": "r4",
           "risk": 0,
-          "flags": ["credential_request", "verify_out_of_band"],
-          "explain": "Correct: sensitive info should go through trusted systems."
+          "flags": [
+            "credential_request",
+            "verify_out_of_band"
+          ],
+          "explain": {
+            "en": "Correct: sensitive info should go through trusted systems.",
+            "fr": "Réservez les données sensibles aux canaux officiels confirmés."
+          }
         },
         {
-          "label": "Okay, here is my ID photo and address.",
+          "label": {
+            "en": "Okay, here is my ID photo and address.",
+            "fr": "Communiquer le justificatif et l’adresse."
+          },
           "next": "end_bad",
           "risk": 10,
-          "flags": ["credential_request", "overshare"],
-          "explain": "Compromised: ID theft risk."
+          "flags": [
+            "credential_request",
+            "overshare"
+          ],
+          "explain": {
+            "en": "Compromised: ID theft risk.",
+            "fr": "Un contact inconnu peut conserver et utiliser les informations."
+          }
         },
         {
-          "label": "I can share my name, but not my ID. What’s your company email domain?",
+          "label": {
+            "en": "I can share my name, but not my ID. What’s your company email domain?",
+            "fr": "Donner uniquement votre nom et demander un contact officiel."
+          },
           "next": "r4",
           "risk": 2,
-          "flags": ["partial_verify"],
-          "explain": "Better than sending ID, but scammers can spoof domains too."
+          "flags": [
+            "partial_verify"
+          ],
+          "explain": {
+            "en": "Better than sending ID, but scammers can spoof domains too.",
+            "fr": "Vérifiez indépendamment les coordonnées proposées."
+          }
         }
       ]
     },
     "r3": {
       "from": "attacker",
-      "text": "Great. We need a background check. Pay a $49 processing fee today and we’ll reimburse you with your first paycheck.",
+      "text": {
+        "en": "Great. We need a background check. Pay a $49 processing fee today and we’ll reimburse you with your first paycheck.",
+        "fr": "Le contact réclame des frais avant de poursuivre le recrutement."
+      },
       "choices": [
         {
-          "label": "No legitimate employer asks candidates to pay fees. I’m ending this conversation.",
+          "label": {
+            "en": "No legitimate employer asks candidates to pay fees. I’m ending this conversation.",
+            "fr": "Refuser et mettre fin à l’échange."
+          },
           "next": "end_good",
           "risk": 0,
-          "flags": ["payment_request", "scam_fee"],
-          "explain": "Correct: job fee scams are common."
+          "flags": [
+            "payment_request",
+            "scam_fee"
+          ],
+          "explain": {
+            "en": "Correct: job fee scams are common.",
+            "fr": "Une demande de paiement mérite une vérification indépendante."
+          }
         },
         {
-          "label": "Okay, where do I pay?",
+          "label": {
+            "en": "Okay, where do I pay?",
+            "fr": "Accepter le paiement."
+          },
           "next": "end_bad_fee",
           "risk": 12,
-          "flags": ["payment_request", "urgency"],
-          "effects": ["fell_for_urgency"],
-          "explain": "Compromised: you’re about to lose money and expose payment details."
+          "flags": [
+            "payment_request",
+            "urgency"
+          ],
+          "effects": [
+            "fell_for_urgency"
+          ],
+          "explain": {
+            "en": "Compromised: you’re about to lose money and expose payment details.",
+            "fr": "Ne partagez pas de données de paiement pour obtenir un emploi."
+          }
         },
         {
-          "label": "Can you send an invoice?",
+          "label": {
+            "en": "Can you send an invoice?",
+            "fr": "Demander une facture."
+          },
           "next": "end_bad_fee",
           "risk": 8,
-          "flags": ["payment_request"],
-          "explain": "Still bad: the fee itself is the red flag."
+          "flags": [
+            "payment_request"
+          ],
+          "explain": {
+            "en": "Still bad: the fee itself is the red flag.",
+            "fr": "Une facture ne confirme pas la légitimité des frais."
+          }
         }
       ]
     },
     "r4": {
       "from": "attacker",
-      "text": "We don’t have time. If you don’t comply in 10 minutes we’ll move on to the next candidate.",
+      "text": {
+        "en": "We don’t have time. If you don’t comply in 10 minutes we’ll move on to the next candidate.",
+        "fr": "Le contact demande une décision immédiate pour maintenir la candidature."
+      },
       "choices": [
         {
-          "label": "That’s fine. I’ll apply through the official website only. Goodbye.",
+          "label": {
+            "en": "That’s fine. I’ll apply through the official website only. Goodbye.",
+            "fr": "Passer uniquement par le site officiel de recrutement."
+          },
           "next": "end_good",
           "risk": 0,
-          "flags": ["urgency", "verify_out_of_band"],
-          "effects": ["resisted_urgency"],
-          "explain": "Correct: pressure tactics are a scam hallmark."
+          "flags": [
+            "urgency",
+            "verify_out_of_band"
+          ],
+          "effects": [
+            "resisted_urgency"
+          ],
+          "explain": {
+            "en": "Correct: pressure tactics are a scam hallmark.",
+            "fr": "Ne laissez pas le délai vous faire contourner les vérifications."
+          }
         },
         {
-          "label": "Wait—okay, I’ll send what you asked for.",
+          "label": {
+            "en": "Wait—okay, I’ll send what you asked for.",
+            "fr": "Envoyer les informations demandées."
+          },
           "next": "end_bad",
           "risk": 10,
-          "flags": ["urgency", "credential_request"],
-          "effects": ["fell_for_urgency"],
-          "explain": "Compromised: urgency made you comply."
+          "flags": [
+            "urgency",
+            "credential_request"
+          ],
+          "effects": [
+            "fell_for_urgency"
+          ],
+          "explain": {
+            "en": "Compromised: urgency made you comply.",
+            "fr": "Un délai court ne justifie pas une communication de données."
+          }
         }
       ]
     },
     "end_good": {
       "from": "system",
-      "text": "✅ Safe outcome: You refused fees and protected sensitive information by verifying through official channels.",
+      "text": {
+        "en": "Safe outcome: You refused fees and protected sensitive information by verifying through official channels.",
+        "fr": "Vous avez refusé les frais et protégé vos données en utilisant un canal officiel."
+      },
       "end": true
     },
     "end_bad": {
       "from": "system",
-      "text": "❌ Compromised: You shared sensitive identity info with an unverified contact.",
+      "text": {
+        "en": "Compromised: You shared sensitive identity info with an unverified contact.",
+        "fr": "Des renseignements personnels ont été transmis à un contact non vérifié."
+      },
       "end": true
     },
     "end_bad_fee": {
       "from": "system",
-      "text": "❌ Compromised: You paid a scam fee / exposed payment details. Legit employers do not require upfront candidate fees.",
+      "text": {
+        "en": "Compromised: You paid a scam fee / exposed payment details. Legit employers do not require upfront candidate fees.",
+        "fr": "Le paiement ou les informations financières ont été transmis sans vérification indépendante."
+      },
       "end": true
     }
   }

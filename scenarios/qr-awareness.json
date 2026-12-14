@@ -1,0 +1,116 @@
+{
+  "version": 2,
+  "intro": {
+    "en": "An unexpected notice tells you to scan an unfamiliar QR code. No code is displayed here.",
+    "fr": "Un avis inattendu vous invite à scanner un code QR inconnu. Aucun code n’est affiché ici."
+  },
+  "advice": [
+    {
+      "en": "Verify the destination by going through the service’s established channel.",
+      "fr": "Vérifiez la destination en passant par un canal connu du service."
+    }
+  ],
+  "startNode": "start",
+  "nodes": {
+    "start": {
+      "text": {
+        "en": "An unexpected notice tells you to scan an unfamiliar QR code. No code is displayed here.",
+        "fr": "Un avis inattendu vous invite à scanner un code QR inconnu. Aucun code n’est affiché ici."
+      },
+      "choices": [
+        {
+          "label": {
+            "en": "Find the service through a website you already know.",
+            "fr": "Consulter le service via un site que vous connaissez déjà."
+          },
+          "next": "verified",
+          "risk": 0,
+          "flags": [],
+          "explain": {
+            "en": "Verify the destination by going through the service’s established channel.",
+            "fr": "Vérifiez la destination en passant par un canal connu du service."
+          }
+        },
+        {
+          "label": {
+            "en": "Wait and check what evidence you already have.",
+            "fr": "Attendre et examiner les informations déjà disponibles."
+          },
+          "next": "review",
+          "risk": 0,
+          "flags": [],
+          "explain": {
+            "en": "A pause allows you to choose an independent source of confirmation.",
+            "fr": "Une pause permet de choisir une source de confirmation indépendante."
+          }
+        },
+        {
+          "label": {
+            "en": "Act outside the established process without checking.",
+            "fr": "Agir en dehors de la procédure habituelle sans vérifier."
+          },
+          "next": "end_bad",
+          "risk": 10,
+          "flags": [
+            "independent_verification"
+          ],
+          "explain": {
+            "en": "Bypassing established checks can expose data or lead to an unnecessary action.",
+            "fr": "Contourner les vérifications peut exposer des données ou entraîner une action inutile."
+          }
+        }
+      ]
+    },
+    "review": {
+      "text": {
+        "en": "You can compare the request against a trusted source before taking action.",
+        "fr": "Vous pouvez comparer la demande à une source fiable avant d’agir."
+      },
+      "choices": [
+        {
+          "label": {
+            "en": "Find the service through a website you already know.",
+            "fr": "Consulter le service via un site que vous connaissez déjà."
+          },
+          "next": "verified",
+          "risk": 0,
+          "flags": [],
+          "explain": {
+            "en": "Verify the destination by going through the service’s established channel.",
+            "fr": "Vérifiez la destination en passant par un canal connu du service."
+          }
+        },
+        {
+          "label": {
+            "en": "Use only the original message as proof.",
+            "fr": "Considérer uniquement le message initial comme preuve."
+          },
+          "next": "end_bad",
+          "risk": 8,
+          "flags": [
+            "independent_verification"
+          ],
+          "explain": {
+            "en": "The same source does not provide independent confirmation.",
+            "fr": "La même source ne constitue pas une confirmation indépendante."
+          }
+        }
+      ]
+    },
+    "verified": {
+      "end": true,
+      "text": {
+        "en": "You used an established source to make a proportionate decision.",
+        "fr": "Vous avez utilisé une source fiable pour prendre une décision proportionnée."
+      }
+    },
+    "end_bad": {
+      "end": true,
+      "unsafe": true,
+      "text": {
+        "en": "The simulation ended without independent verification.",
+        "fr": "La simulation s’est terminée sans vérification indépendante."
+      }
+    }
+  }
+}

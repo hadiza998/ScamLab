@@ -1,0 +1,116 @@
+{
+  "version": 2,
+  "intro": {
+    "en": "You recently changed account settings. A separate message mentions an account update without enough detail to confirm its source.",
+    "fr": "Vous avez récemment modifié des paramètres. Un autre message évoque une mise à jour sans permettre de confirmer sa provenance."
+  },
+  "advice": [
+    {
+      "en": "A plausible context is not proof. Verify the change independently and report the message if it does not match.",
+      "fr": "Un contexte plausible ne suffit pas. Vérifiez la modification de façon indépendante et signalez le message si nécessaire."
+    }
+  ],
+  "startNode": "start",
+  "nodes": {
+    "start": {
+      "text": {
+        "en": "You recently changed account settings. A separate message mentions an account update without enough detail to confirm its source.",
+        "fr": "Vous avez récemment modifié des paramètres. Un autre message évoque une mise à jour sans permettre de confirmer sa provenance."
+      },
+      "choices": [
+        {
+          "label": {
+            "en": "Review recent activity in your official account settings.",
+            "fr": "Vérifier les activités récentes dans les paramètres officiels."
+          },
+          "next": "verified",
+          "risk": 0,
+          "flags": [],
+          "explain": {
+            "en": "A plausible context is not proof. Verify the change independently and report the message if it does not match.",
+            "fr": "Un contexte plausible ne suffit pas. Vérifiez la modification de façon indépendante et signalez le message si nécessaire."
+          }
+        },
+        {
+          "label": {
+            "en": "Wait and check what evidence you already have.",
+            "fr": "Attendre et examiner les informations déjà disponibles."
+          },
+          "next": "review",
+          "risk": 0,
+          "flags": [],
+          "explain": {
+            "en": "A pause allows you to choose an independent source of confirmation.",
+            "fr": "Une pause permet de choisir une source de confirmation indépendante."
+          }
+        },
+        {
+          "label": {
+            "en": "Act outside the established process without checking.",
+            "fr": "Agir en dehors de la procédure habituelle sans vérifier."
+          },
+          "next": "end_bad",
+          "risk": 10,
+          "flags": [
+            "independent_verification"
+          ],
+          "explain": {
+            "en": "Bypassing established checks can expose data or lead to an unnecessary action.",
+            "fr": "Contourner les vérifications peut exposer des données ou entraîner une action inutile."
+          }
+        }
+      ]
+    },
+    "review": {
+      "text": {
+        "en": "You can compare the request against a trusted source before taking action.",
+        "fr": "Vous pouvez comparer la demande à une source fiable avant d’agir."
+      },
+      "choices": [
+        {
+          "label": {
+            "en": "Review recent activity in your official account settings.",
+            "fr": "Vérifier les activités récentes dans les paramètres officiels."
+          },
+          "next": "verified",
+          "risk": 0,
+          "flags": [],
+          "explain": {
+            "en": "A plausible context is not proof. Verify the change independently and report the message if it does not match.",
+            "fr": "Un contexte plausible ne suffit pas. Vérifiez la modification de façon indépendante et signalez le message si nécessaire."
+          }
+        },
+        {
+          "label": {
+            "en": "Use only the original message as proof.",
+            "fr": "Considérer uniquement le message initial comme preuve."
+          },
+          "next": "end_bad",
+          "risk": 8,
+          "flags": [
+            "independent_verification"
+          ],
+          "explain": {
+            "en": "The same source does not provide independent confirmation.",
+            "fr": "La même source ne constitue pas une confirmation indépendante."
+          }
+        }
+      ]
+    },
+    "verified": {
+      "end": true,
+      "text": {
+        "en": "You used an established source to make a proportionate decision.",
+        "fr": "Vous avez utilisé une source fiable pour prendre une décision proportionnée."
+      }
+    },
+    "end_bad": {
+      "end": true,
+      "unsafe": true,
+      "text": {
+        "en": "The simulation ended without independent verification.",
+        "fr": "La simulation s’est terminée sans vérification indépendante."
+      }
+    }
+  }
+}

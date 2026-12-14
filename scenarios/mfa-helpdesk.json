@@ -1,122 +1,246 @@
 {
   "title": "MFA Code Theft — Fake IT Helpdesk",
   "difficulty": "Easy",
-  "intro": "A message claims to be IT Support. Your goal: avoid sharing MFA codes, verify the sender, and report suspicious requests.",
+  "intro": {
+    "en": "A message claims to be IT Support. Your goal: avoid sharing MFA codes, verify the sender, and report suspicious requests.",
+    "fr": "Un contact affirme travailler au support informatique. Évaluez ses demandes avant d’agir."
+  },
   "typingDelayMs": 650,
   "advice": [
-    "Never share MFA/OTP codes with anyone.",
-    "Verify support requests by calling the official IT number (out-of-band).",
-    "Report suspicious messages to your security/IT team."
+    {
+      "en": "Never share MFA/OTP codes with anyone.",
+      "fr": "Ne communiquez pas vos codes d’authentification."
+    },
+    {
+      "en": "Verify support requests by calling the official IT number (out-of-band).",
+      "fr": "Appelez le support en utilisant les coordonnées de l’annuaire officiel."
+    },
+    {
+      "en": "Report suspicious messages to your security/IT team.",
+      "fr": "Signalez les demandes inhabituelles à l’équipe informatique."
+    }
   ],
   "startNode": "n1",
   "nodes": {
     "n1": {
       "from": "attacker",
-      "text": "Hi, this is IT Support. We detected unusual sign-in attempts on your account. Are you trying to log in right now?",
+      "text": {
+        "en": "Hi, this is IT Support. We detected unusual sign-in attempts on your account. Are you trying to log in right now?",
+        "fr": "Un contact du support présumé demande si vous êtes à l’origine d’une connexion inhabituelle."
+      },
       "choices": [
         {
-          "label": "No. What’s the ticket number? I’ll call IT using the official number.",
+          "label": {
+            "en": "No. What’s the ticket number? I’ll call IT using the official number.",
+            "fr": "Demander une référence de ticket et appeler le support officiel."
+          },
           "next": "n2",
           "risk": 0,
-          "flags": ["verify_out_of_band"],
-          "effects": ["resisted_urgency"],
-          "explain": "Good: you’re verifying through a trusted channel."
+          "flags": [
+            "verify_out_of_band"
+          ],
+          "effects": [
+            "resisted_urgency"
+          ],
+          "explain": {
+            "en": "Good: you’re verifying through a trusted channel.",
+            "fr": "Le canal indépendant permet de vérifier la demande."
+          }
         },
         {
-          "label": "Yes, I’m logging in. Can you help me quickly?",
+          "label": {
+            "en": "Yes, I’m logging in. Can you help me quickly?",
+            "fr": "Confirmer la connexion et poursuivre l’échange."
+          },
           "next": "n3",
           "risk": 2,
-          "flags": ["urgency"],
-          "effects": ["fell_for_urgency"],
-          "explain": "Risky: you’re giving the attacker momentum and confirming activity."
+          "flags": [
+            "urgency"
+          ],
+          "effects": [
+            "fell_for_urgency"
+          ],
+          "explain": {
+            "en": "Risky: you’re giving the attacker momentum and confirming activity.",
+            "fr": "Confirmer une activité à un contact inconnu peut exposer des informations."
+          }
         },
         {
-          "label": "Who are you? Prove it.",
+          "label": {
+            "en": "Who are you? Prove it.",
+            "fr": "Demander au contact de prouver son identité."
+          },
           "next": "n3",
           "risk": 0,
-          "flags": ["verify_identity"],
-          "explain": "Decent: skepticism is good, but you still need out-of-band verification."
+          "flags": [
+            "verify_identity"
+          ],
+          "explain": {
+            "en": "Decent: skepticism is good, but you still need out-of-band verification.",
+            "fr": "Vérifiez son identité via un canal indépendant."
+          }
         }
       ]
     },
     "n2": {
       "from": "attacker",
-      "text": "We’re slammed. Faster fix: I’ll send a verification code. Read it back so I can secure your account.",
+      "text": {
+        "en": "We’re slammed. Faster fix: I’ll send a verification code. Read it back so I can secure your account.",
+        "fr": "Le contact demande que vous lui communiquiez un code de vérification."
+      },
       "choices": [
         {
-          "label": "Send it.",
+          "label": {
+            "en": "Send it.",
+            "fr": "Accepter de recevoir le code."
+          },
           "next": "n4",
           "risk": 4,
-          "flags": ["mfa_theft", "urgency"],
-          "effects": ["fell_for_urgency"],
-          "explain": "Bad: support should not need your MFA code."
+          "flags": [
+            "mfa_theft",
+            "urgency"
+          ],
+          "effects": [
+            "fell_for_urgency"
+          ],
+          "explain": {
+            "en": "Bad: support should not need your MFA code.",
+            "fr": "Le support ne devrait pas demander votre code personnel."
+          }
         },
         {
-          "label": "No. I will contact IT directly. Do not message me again.",
+          "label": {
+            "en": "No. I will contact IT directly. Do not message me again.",
+            "fr": "Refuser et contacter directement le support."
+          },
           "next": "end_good",
           "risk": 0,
-          "flags": ["mfa_theft", "verify_out_of_band"],
-          "effects": ["mfa_protected", "resisted_urgency"],
-          "explain": "Correct: refuse the code request and verify via official channels."
+          "flags": [
+            "mfa_theft",
+            "verify_out_of_band"
+          ],
+          "effects": [
+            "mfa_protected",
+            "resisted_urgency"
+          ],
+          "explain": {
+            "en": "Correct: refuse the code request and verify via official channels.",
+            "fr": "Gardez le code secret et utilisez le canal officiel."
+          }
         }
       ]
     },
     "n3": {
       "from": "attacker",
-      "text": "Okay. To confirm you’re the owner, what’s your email and the last 4 digits of your phone number?",
+      "text": {
+        "en": "Okay. To confirm you’re the owner, what’s your email and the last 4 digits of your phone number?",
+        "fr": "Le contact demande des informations personnelles pour confirmer votre identité."
+      },
       "choices": [
         {
-          "label": "My email is ___ and last 4 is ____.",
+          "label": {
+            "en": "My email is ___ and last 4 is ____.",
+            "fr": "Communiquer les informations demandées."
+          },
           "next": "end_bad_soft",
           "risk": 6,
-          "flags": ["credential_request", "overshare"],
-          "explain": "Unsafe: you shared personal identifiers with an unverified contact."
+          "flags": [
+            "credential_request",
+            "overshare"
+          ],
+          "explain": {
+            "en": "Unsafe: you shared personal identifiers with an unverified contact.",
+            "fr": "Vous avez communiqué des identifiants à un contact non vérifié."
+          }
         },
         {
-          "label": "I’m not sharing that. I’ll reach IT through the official helpdesk.",
+          "label": {
+            "en": "I’m not sharing that. I’ll reach IT through the official helpdesk.",
+            "fr": "Refuser et passer par le service officiel."
+          },
           "next": "n2",
           "risk": 0,
-          "flags": ["verify_out_of_band"],
-          "effects": ["resisted_urgency"],
-          "explain": "Good: refuse and use a trusted channel."
+          "flags": [
+            "verify_out_of_band"
+          ],
+          "effects": [
+            "resisted_urgency"
+          ],
+          "explain": {
+            "en": "Good: refuse and use a trusted channel.",
+            "fr": "Le canal établi vous aide à protéger les informations personnelles."
+          }
         }
       ]
     },
     "n4": {
       "from": "system",
-      "text": "You receive a 6-digit MFA code. If you read it out loud, an attacker can use it to log in as you.",
+      "text": {
+        "en": "A notification says a one-time code was sent. The contact is waiting for your response.",
+        "fr": "Une notification indique qu’un code à usage unique a été envoyé. Le contact attend votre réponse."
+      },
       "choices": [
         {
-          "label": "Read the code to them.",
+          "label": {
+            "en": "Read the code to them.",
+            "fr": "Communiquer le code."
+          },
           "next": "end_bad",
           "risk": 12,
-          "flags": ["mfa_theft"],
-          "effects": ["mfa_shared"],
-          "explain": "Compromised: this is how MFA bypass scams work."
+          "flags": [
+            "mfa_theft"
+          ],
+          "effects": [
+            "mfa_shared"
+          ],
+          "explain": {
+            "en": "Compromised: this is how MFA bypass scams work.",
+            "fr": "Le code permet de confirmer une connexion. Gardez-le secret."
+          }
         },
         {
-          "label": "Do NOT share. Block and report the attempt.",
+          "label": {
+            "en": "Do NOT share. Block and report the attempt.",
+            "fr": "Garder le code secret et signaler la demande."
+          },
           "next": "end_good",
           "risk": 0,
-          "flags": ["mfa_theft", "report"],
-          "effects": ["mfa_protected"],
-          "explain": "Correct: never share MFA codes. Report it."
+          "flags": [
+            "mfa_theft",
+            "report"
+          ],
+          "effects": [
+            "mfa_protected"
+          ],
+          "explain": {
+            "en": "Correct: never share MFA codes. Report it.",
+            "fr": "Signalez la demande au support vérifié."
+          }
         }
       ]
     },
     "end_good": {
       "from": "system",
-      "text": "✅ Safe outcome: You refused to share MFA codes and verified through official channels.",
+      "text": {
+        "en": "Safe outcome: You refused to share MFA codes and verified through official channels.",
+        "fr": "Vous avez protégé le code et utilisé le canal officiel."
+      },
       "end": true
     },
     "end_bad_soft": {
       "from": "system",
-      "text": "⚠️ Outcome: You shared personal identifiers. That increases risk (account recovery scams, targeted phishing).",
+      "text": {
+        "en": "Outcome: You shared personal identifiers. That increases risk (account recovery scams, targeted phishing).",
+        "fr": "Des renseignements personnels ont été communiqués à un contact non vérifié."
+      },
       "end": true
     },
     "end_bad": {
       "from": "system",
-      "text": "❌ Compromised: Sharing the MFA code allowed the attacker to log in.",
+      "text": {
+        "en": "Compromised: Sharing the MFA code allowed the attacker to log in.",
+        "fr": "Le code d’authentification a été communiqué à un contact non vérifié."
+      },
       "end": true
     }
   }
